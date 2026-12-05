@@ -28,3 +28,16 @@ gzip
 zcat
 !SECURITY.md
 !README.md
+
+# Local macOS / ARM64 build outputs & original floppy images (never commit)
+.DS_Store
+imagens/
+bin/
+123-mac
+native/123-mac
+native/build/
+*.wk1
+*.wk3
+*.WK1
+*.WK3
+

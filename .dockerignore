@@ -1,0 +1,9 @@
+.git
+bin
+orig
+share
+123
+*.o
+*.a
+binutils-*
+gzip-*
