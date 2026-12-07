@@ -292,7 +292,7 @@ static bool prompt_line(UIState *ui, const char *prompt, const char *initial, ch
         refresh();
 
         int ch = getch();
-        if (ch == 27) { /* ESC */
+        if (ch == 27 || ch == 3) { /* ESC or Ctrl-C */
             curs_set(0);
             return false;
         } else if (ch == '\n' || ch == '\r' || ch == KEY_ENTER) {
@@ -348,7 +348,7 @@ static int run_menu(UIState *ui, const MenuItem *items, int count) {
         draw_screen(ui, line1, items[sel].desc, hi_start, hi_len);
 
         int ch = getch();
-        if (ch == 27) { /* ESC */
+        if (ch == 27 || ch == 3) { /* ESC or Ctrl-C */
             ui->mode = prev_mode;
             return -1;
         } else if (ch == KEY_LEFT) {
@@ -1008,7 +1008,7 @@ int ui_run(Workbook *wb) {
     ui.running = true;
 
     initscr();
-    cbreak();
+    raw();
     noecho();
     keypad(stdscr, TRUE);
     set_escdelay(25);
@@ -1060,7 +1060,7 @@ int ui_run(Workbook *wb) {
                 }
             } else if (ch == 16) { /* Ctrl-P: Prev 3D Sheet */
                 if (ui.cur.sheet > 0) ui.cur.sheet--;
-            } else if (ch == 26) { /* Ctrl-Z: Undo */
+            } else if (ch == 26 || ch == 21) { /* Ctrl-Z or Ctrl-U: Undo */
                 if (wb_undo(wb)) snprintf(ui.status_msg, sizeof(ui.status_msg), "Undone.");
                 else snprintf(ui.status_msg, sizeof(ui.status_msg), "Nothing to undo.");
             } else if (ch == '/') {
@@ -1104,7 +1104,7 @@ int ui_run(Workbook *wb) {
             }
         } else {
             /* MODE_VALUE / MODE_LABEL / MODE_EDIT */
-            if (ch == 27) { /* ESC cancels edit */
+            if (ch == 27 || ch == 3) { /* ESC or Ctrl-C cancels edit */
                 ui.mode = MODE_READY;
                 ui.edit_buf[0] = '\0';
             } else if (ch == '\n' || ch == '\r' || ch == KEY_ENTER ||
